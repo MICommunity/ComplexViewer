@@ -32,28 +32,46 @@ npm run build-dev
 ### Usage
 
 1. 	Construct a new instance of the conplexviewer.App object, passing the target DIV as a parameter to the constructor:
-
-                var targetDiv = document.getElementById('myDiv');
-                var myComplexViewer = new complexviewer.App(targetDiv);
+```js
+let targetDiv = document.getElementById('myDiv');
+let myComplexViewer = new complexviewer.App(targetDiv, {maxCountInitiallyExpanded: 4, initialAnnotations: ["MI Features"]});
+```
+> Additional options can be provided
+> - maxCountInitiallyExpanded: The number of participants until which all participants are expanded by default. If above that limit, all participants are collapsed.
+> - initialAnnotations: Which annotations will be displayed by default, is a list containing any of the following values:
+>   - `"Interactor"`
+>   - `"MI Features"`
+>   - `"UniprotKB"`
+>   - `"DisProt"`
+>   - `"AlphaFold"`
+>   - `"ELM"`
+>   - `"InterPro"`
       
 2. 	Pass this the MI-JSON object:
-
-                myComplexViewer.readMijson(data);
+```js
+myComplexViewer.readMijson(data);
+```
+                
 
 3. 	Register a DIV to have a colour scheme key drawn into it 
+```js
+let colorSchemeDiv = document.getElementById('myDiv');
+myComplexViewer.addColorSchemeKey(colorSchemeDiv);
+```
 
-                var colorSchemeDiv = document.getElementById('myDiv');
-                myComplexViewer.addColorSchemeKey(colorSchemeDiv);
 
 
 4.  Choose how to annotate proteins (this will prob, because of https://github.com/MICommunity/ComplexViewer/issues/80):
-
-                // todo doc - see index.html for example, old way of doing should still be working
+```js
+// todo doc - see index.html for example, old way of doing should still be working
+```
 
 5. 	To change dataset without creating a new instance of the app, 
     call the clear function, then call the readMijson() function with the new data:
+```js
+myComplexViewer.clear();
+myComplexViewer.readMijson(data2);
+```
 
-                myComplexViewer.clear();
-                myComplexViewer.readMijson(data2);
 
 

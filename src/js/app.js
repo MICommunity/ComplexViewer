@@ -56,18 +56,17 @@ const ALL_ANNOTATION_SETS = [
 
 export class App {
 
-  constructor(/*HTMLDivElement*/networkDiv, {
-    maxCountInitiallyExpanded = defaultMaxCountInitiallyExpanded,
-    initialAnnotations = defaultInitialAnnotations
-  }) {
-    maxCountInitiallyExpanded = maxCountInitiallyExpanded || defaultMaxCountInitiallyExpanded;
-    initialAnnotations = initialAnnotations || defaultInitialAnnotations;
+  constructor(/*HTMLDivElement*/networkDiv,
+              {
+                maxCountInitiallyExpanded = defaultMaxCountInitiallyExpanded,
+                initialAnnotations = defaultInitialAnnotations
+              } = {}) {
 
     this.debug = false;
     this.el = networkDiv;
     //avoids prob with 'save - web page complete'
     this.el.textContent = ""; //https://stackoverflow.com/questions/3955229/remove-all-child-elements-of-a-dom-node-in-javascript
-    this.maxCountInitiallyExpanded = maxCountInitiallyExpanded || 4;
+    this.maxCountInitiallyExpanded = maxCountInitiallyExpanded;
     this.d3cola = cola.d3adaptor(d3).groupCompactness(Number.MIN_VALUE).avoidOverlaps(true); //1e-5
 
     const customMenuSel = d3.select(this.el)
@@ -114,7 +113,7 @@ export class App {
       .attr("name", "scaleButtons")
       .attr("type", "radio")
       .on("change", (e, d) => {
-        this.preventDefaultsAndStopPropagation(e); 
+        this.preventDefaultsAndStopPropagation(e);
         this.contextMenuProt.setStickScale(d, this.contextMenuPoint);
       });
     const contextMenu = d3.select(".custom-menu-margin").node();
